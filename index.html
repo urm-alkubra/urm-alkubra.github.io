@@ -30,6 +30,8 @@ p{margin:0;color:var(--soft)}
 h1,.cta{position:relative;z-index:1}
 h1 img{display:block;width:min(66vw,330px);height:auto}
 .cta p{color:#fff;font-size:clamp(20px,3vw,28px);font-weight:600;margin-bottom:14px}
+.map{margin:18px 0 22px;border-radius:20px;overflow:hidden;border:2px solid #f2d35b66;background:#171b14}.map iframe{display:block;width:100%;height:clamp(300px,45vw,440px);border:0}
+#map .btn{width:min(100%,340px)}
 .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
 .photos img{display:block;width:100%;height:100%;object-fit:cover;border-radius:20px;aspect-ratio:4/3}
 .photos img:first-child{grid-column:1/-1;aspect-ratio:16/9;object-position:50% 25%}
@@ -99,6 +101,9 @@ footer p{flex-basis:100%;font-size:14px}
 <div class="tk" aria-live="polite"><header><span>طلب حجز</span><img src="img/logo.webp" alt=""></header><div><p id="lab"></p><h3 id="pick"></h3><a id="go" class="btn" target="_blank" rel="noopener"></a><p id="hint"></p></div></div></div>
 </div></main>
 <section class="band" style="padding-block:0 56px"><div class="in"><h2>شوف الملعب</h2><div class="photos"><img loading="lazy" src="img/yard.webp" alt="الملعب والساحة والجلسات بالليل"><img loading="lazy" src="img/sunset.webp" alt="الملعب وقت الغروب"><img loading="lazy" src="img/night.webp" alt="الملعب بالليل من الجو"></div></div></section>
+<section id="map" class="band" style="padding-block:0 64px"><div class="in"><h2>وين الملعب</h2><p>أورم الكبرى، ريف حلب</p>
+<div class="map"><iframe src="https://www.google.com/maps?q=36.1412195,36.9308656&amp;hl=ar&amp;z=16&amp;t=k&amp;output=embed" title="موقع ملعب أورم الكبرى على الخريطة" loading="lazy" allowfullscreen></iframe></div>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.1412195,36.9308656&amp;destination_place_id=ChIJ59TNfwBnJRURxS1QKxQU4Fc">دلّني عالطريق</a></div></section>
 <section class="steps band"><div class="in"><h2>كيف بتحجز</h2><ol><li><h3>اختار</h3><p>اليوم والوقت الفاضي اللي بيناسب فريقك.</p></li><li><h3>ابعت الطلب</h3><p>برسالة واتساب جاهزة، زيد عليها اسمك وابعتها.</p></li><li><h3>استنّى التأكيد</h3><p>الحجز بيتثبّت بعد ما نردّ عليك.</p></li></ol></div></section>
 <footer class="band"><div class="in"><h3>ملعب أورم الكبرى</h3><a href="https://wa.me/963966555327">واتساب <span dir="ltr">0966 555 327</span></a><a href="https://www.instagram.com/urm.alkobra">إنستغرام</a><a href="https://www.facebook.com/share/1Bs8Rae1wi/">فيسبوك</a><p>آخر تحديث للمواعيد: <span id="upd"></span></p></div></footer>
 </div>
