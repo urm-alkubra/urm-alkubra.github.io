@@ -73,7 +73,7 @@ def build(text, now, until):
     if not any(b > d for a, b in ev):
         sys.exit("No upcoming bookings found; schedule left as it is.")
     days = {}
-    while d.strftime("%Y-%m-%d") <= until and len(days) < 14:
+    while d.strftime("%Y-%m-%d") <= until and len(days) < 7:
         days[d.strftime("%Y-%m-%d")] = [
             i for i, m in enumerate(SLOTS)
             if any(a < d + timedelta(minutes=m + 90) and b > d + timedelta(minutes=m) for a, b in ev)]
