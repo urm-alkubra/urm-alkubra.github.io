@@ -82,10 +82,13 @@ h2{font-size:clamp(34px,5vw,46px)}
 ol{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
 li h3{font-size:22px;color:var(--gold)}
 footer{padding-block:34px}
-footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
-footer h3{font-size:22px;flex:1 1 220px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 12px;align-items:center}
+footer h3{font-size:22px;flex:1 1 100%}
 footer a{color:var(--ink);padding:10px 0}
 footer p{flex-basis:100%;font-size:14px}
+footer .so{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 20px 8px 22px;border-radius:16px;background:var(--c);color:#fff;font-weight:600;text-decoration:none;box-shadow:inset 0 2px 0 #fff5,0 5px 0 color-mix(in srgb,var(--c),#000 45%);transition:transform .1s,box-shadow .1s}
+footer .so:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #fff5,0 1px 0 color-mix(in srgb,var(--c),#000 45%)}
+.so i{width:24px;height:24px;background:#fff;-webkit-mask:var(--i) 50%/contain no-repeat;mask:var(--i) 50%/contain no-repeat}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .tk :focus-visible{outline-color:#14170f}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.row.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -110,7 +113,7 @@ footer p{flex-basis:100%;font-size:14px}
 <div class="map"><iframe src="https://www.google.com/maps?q=36.1412195,36.9308656&amp;hl=ar&amp;z=16&amp;t=k&amp;output=embed" title="موقع ملعب أورم الكبرى على الخريطة" loading="lazy" allowfullscreen></iframe></div>
 <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.1412195,36.9308656&amp;destination_place_id=ChIJ59TNfwBnJRURxS1QKxQU4Fc">دلّني عالطريق</a></div></section>
 <section class="steps band"><div class="in"><h2>كيف بتحجز</h2><ol><li><h3>اختار</h3><p>اليوم والوقت الفاضي اللي بيناسب فريقك.</p></li><li><h3>ابعت الطلب</h3><p>برسالة واتساب جاهزة، زيد عليها اسمك وابعتها.</p></li><li><h3>استنّى التأكيد</h3><p>الحجز بيتثبّت بعد ما نردّ عليك.</p></li></ol></div></section>
-<footer class="band"><div class="in"><h3>ملعب أورم الكبرى</h3><a href="https://wa.me/963966555327">واتساب <span dir="ltr">0966 555 327</span></a><a target="_blank" rel="noopener" href="https://www.instagram.com/urm.alkobra?knvt=cDU1YXF1dXl0OHpj&amp;utm_source=qr">إنستغرام</a><a target="_blank" rel="noopener" href="https://www.facebook.com/share/1Bs8Rae1wi/?mibextid=wwXIfr">فيسبوك</a><p>آخر تحديث للمواعيد: <span id="upd"></span></p></div></footer>
+<footer class="band"><div class="in"><h3>ملعب أورم الكبرى</h3><a target="_blank" rel="noopener" class="so" style="--c:#1c8f3c;--i:url(https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/svgs/brands/whatsapp.svg)" href="https://wa.me/963966555327"><i aria-hidden="true"></i>واتساب <span dir="ltr">0966 555 327</span></a><a class="so" style="--c:#c13584;--i:url(https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/svgs/brands/instagram.svg)" target="_blank" rel="noopener" href="https://www.instagram.com/urm.alkobra?knvt=cDU1YXF1dXl0OHpj&amp;utm_source=qr"><i aria-hidden="true"></i>إنستغرام</a><a class="so" style="--c:#1877f2;--i:url(https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/svgs/brands/facebook-f.svg)" target="_blank" rel="noopener" href="https://www.facebook.com/share/1Bs8Rae1wi/?mibextid=wwXIfr"><i aria-hidden="true"></i>فيسبوك</a><p>آخر تحديث للمواعيد: <span id="upd"></span></p></div></footer>
 </div>
 <script>
 {
