@@ -14,8 +14,9 @@ p{margin:0}
 </style>
 </head>
 <body>
-<p>عدد زيارات الموقع</p><b id="n">…</b><p id="t"></p>
+<p>عدد زيارات الموقع</p><b id="n">…</b><p id="t"></p><p id="o"></p>
 <script>
+try{localStorage.setItem("owner","1");if(localStorage.getItem("owner"))document.getElementById("o").textContent="زياراتك من هالجهاز ما بتنحسب"}catch(e){}
 const n=document.getElementById("n"),t=document.getElementById("t");
 fetch("https://abacus.jasoncameron.dev/get/urm-alkubra.github.io/visits",{cache:"no-store"})
   .then(r=>{if(r.status==404)return {value:0};if(!r.ok)throw 0;return r.json()})
