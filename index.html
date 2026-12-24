@@ -165,5 +165,13 @@ fetch("schedule.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.jso
 });
 }
 </script>
+<script>
+// عداد الزيارات: مرة وحدة لكل زيارة. الرقم بصفحة visits.html
+if(location.hostname==="urm-alkubra.github.io"){
+  let seen=false;
+  try{seen=sessionStorage.getItem("v");sessionStorage.setItem("v","1")}catch(e){}
+  if(!seen)fetch("https://abacus.jasoncameron.dev/hit/urm-alkubra.github.io/visits",{keepalive:true}).catch(()=>{});
+}
+</script>
 </body>
 </html>

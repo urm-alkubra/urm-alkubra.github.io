@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d0a">
+<link rel="icon" href="img/logo.webp">
+<title>عدد الزيارات</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;background:#0b0d0a;color:#f8f4e6;font:400 20px/1.6 Tahoma,sans-serif;padding:16px}
+b{display:block;font-size:88px;line-height:1.2;color:#f2d35b}
+p{margin:0}
+</style>
+</head>
+<body>
+<p>عدد زيارات الموقع</p><b id="n">…</b><p id="t"></p>
+<script>
+const n=document.getElementById("n"),t=document.getElementById("t");
+fetch("https://abacus.jasoncameron.dev/get/urm-alkubra.github.io/visits",{cache:"no-store"})
+  .then(r=>{if(r.status==404)return {value:0};if(!r.ok)throw 0;return r.json()})
+  .then(j=>{n.textContent=j.value})
+  .catch(()=>{n.textContent="؟";t.textContent="ما قدرنا نجيب الرقم، جرّب بعد شوي"});
+</script>
+</body>
+</html>
