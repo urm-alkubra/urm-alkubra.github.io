@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 Z = timezone(timedelta(hours=3))
-SLOTS = [810, 900, 990, 1080, 1170, 1260, 1350, 1440, 1530, 1620]
+SLOTS = [540, 630, 720, 810, 900, 990, 1080, 1170, 1260, 1350, 1440, 1530, 1620, 1710]
 
 def when(params, value, default):
     if "T" not in value:
