@@ -17,78 +17,87 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0d0a">
 <link rel="icon" href="img/logo.webp">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>ملعب أورم الكبرى</title>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600&family=El+Messiri:wght@700&display=swap" rel="stylesheet">
+<title>ملعب أورم الكبرى | احجز موعدك</title>
+<link rel="icon" href="https://urm-alkubra.github.io/img/logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=El+Messiri:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0d0a;--card:#171b14;--ink:#f8f4e6;--soft:#bfc2b3;--line:#363b2f;--gold:#f2d35b}
-*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark;--bg:#0b0d0a;--card:#171b14;--ink:#f8f4e6;--soft:#bfc2b3;--line:#363b2f;--gold:#f2d35b;--green:#176b2c}
+*{box-sizing:border-box;min-width:0;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.7 Alexandria,Tahoma,sans-serif;overflow-x:clip}
-.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1080px;margin:auto}
-h1,h2,h3{font-family:"El Messiri",Tahoma,serif;font-weight:700;line-height:1.3;margin:0}
-p{margin:0;color:var(--soft)}
-.hero{position:relative;height:min(860px,100vh);height:min(860px,100svh);min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:max(18px,env(safe-area-inset-top,0px)) 16px 44px}
-.hero picture{position:absolute;inset:0}
-.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0d0a8c,#0b0d0a00 38%,#0b0d0a00 58%,#0b0d0ad9 88%,#0b0d0a)}
-h1,.cta{position:relative;z-index:1}
-h1 img{display:block;width:min(66vw,330px);height:auto}
-.cta p{color:#fff;font-size:clamp(20px,3vw,28px);font-weight:600;margin-bottom:14px}
-.map{margin:18px 0 22px;border-radius:20px;overflow:hidden;border:2px solid #f2d35b66;background:#171b14}.map iframe{display:block;width:100%;height:clamp(300px,45vw,440px);border:0}
-#map .btn{width:min(100%,340px)}
-.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
-.photos img{display:block;width:100%;height:100%;object-fit:cover;border-radius:20px;aspect-ratio:4/3}
-.photos img:first-child{grid-column:1/-1;aspect-ratio:16/9;object-position:50% 25%}
+h1,h2,h3{font-family:"El Messiri",Tahoma,serif;font-weight:700;line-height:1.3}
+p{color:var(--soft)}
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:8px 44px;border-radius:18px;background:linear-gradient(#fff3b0,#f4d251 45%,#d9a520);color:#2a1d02;font-size:19px;font-weight:600;text-decoration:none;box-shadow:inset 0 2px 0 #fffbe0,inset 0 -2px 0 #b57f12,0 7px 0 #7d560a,0 18px 34px #000a;transition:transform .12s,box-shadow .12s}
+.btn.dir{background:linear-gradient(#eafff0,#b9f4c9 45%,#7ed492);box-shadow:inset 0 2px 0 #fffbe0,inset 0 -2px 0 #4d9e63,0 7px 0 #2c6b3e,0 18px 34px #000a}
 .btn:active{transform:translateY(6px);box-shadow:inset 0 2px 0 #fffbe0,inset 0 -2px 0 #b57f12,0 1px 0 #7d560a,0 6px 12px #000a}
 .btn::after{content:"";position:absolute;inset:-20% auto -20% 0;width:46px;background:linear-gradient(90deg,#fff0,#fffc,#fff0);transform:translateX(-90px) skewX(-20deg);animation:sheen 4s infinite}
 @keyframes sheen{60%{transform:translateX(-90px) skewX(-20deg)}100%{transform:translateX(420px) skewX(-20deg)}}
+.hero{position:relative;height:min(860px,100vh);height:min(860px,100svh);min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:20px 16px 44px}
+.hero picture{position:absolute;inset:0}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0d0a8c,#0b0d0a00 38%,#0b0d0a00 58%,#0b0d0ad9 88%,#0b0d0a)}
+.hero>*{position:relative;z-index:1}
+h1 img{display:block;width:min(66vw,330px);height:auto}
+.claim{color:#fff;font-size:clamp(19px,3vw,27px);font-weight:600;text-shadow:0 2px 10px #000}
+.claim b{color:var(--gold)}
+.cta p{color:#fff;font-size:clamp(20px,3vw,28px);font-weight:600;margin-bottom:14px;text-shadow:0 2px 10px #000}
 #book{position:relative;padding-block:56px 64px;background:linear-gradient(#0b0d0a,#0b0d0a00 130px,#0b0d0a00 calc(100% - 130px),#0b0d0a),radial-gradient(60% 420px at 12% 0,#f6ffd84d,#0000),radial-gradient(60% 420px at 88% 0,#f6ffd84d,#0000),repeating-linear-gradient(#11501f 0 90px,#0d4319 90px 180px)}
 #book .lines{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
 #book .in{position:relative}
 #book p{color:#dcebd6}
 h2{font-size:clamp(34px,5vw,46px)}
 #days{display:flex;gap:12px;overflow-x:auto;padding:20px 4px 22px;scroll-snap-type:x proximity}
-#days button{flex:none;width:112px;padding:12px 4px 10px;border:0;border-radius:18px;font:inherit;font-size:15px;line-height:1.5;cursor:pointer;scroll-snap-align:start}
-#days button,.row button{background:linear-gradient(#fff,#f3ecd4 60%,#e2d6b0);color:#1b2114;box-shadow:inset 0 2px 0 #fff,0 6px 0 #9c8c5c,0 12px 18px #0007;transition:transform .1s,box-shadow .1s}
+#days button{flex:none;width:112px;padding:12px 4px 10px;border:0;border-radius:18px;font:inherit;font-size:15px;line-height:1.5;cursor:pointer;scroll-snap-align:start;background:linear-gradient(#fff,#f3ecd4 60%,#e2d6b0);color:#1b2114;box-shadow:inset 0 2px 0 #fff,0 6px 0 #9c8c5c,0 12px 18px #0007;transition:transform .1s,box-shadow .1s}
 #days b{display:block;font-size:25px;line-height:1.4;font-weight:600}
-#days small{display:block;font-size:13px;color:#176b2c;font-weight:600}
+#days small{display:block;font-size:13px;color:var(--green);font-weight:600}
 #days .full small{color:#a03020}
 #days button:active,.row button:not(:disabled):active{transform:translateY(5px);box-shadow:inset 0 2px 0 #fff,0 1px 0 #9c8c5c}
 #days [aria-pressed=true],.row [aria-pressed=true]{background:linear-gradient(#fff3b0,#f4d251 45%,#d9a520);color:#241a02;transform:translateY(3px);box-shadow:inset 0 2px 0 #fffbe0,0 3px 0 #7d560a,0 0 0 3px #fff6c9,0 0 26px #f4d25199}
 #days [aria-pressed=true] small{color:#241a02}
-.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;margin-top:10px;align-items:start}
-#slots h3{font-size:21px;margin:14px 0 8px}
+.grid{display:block;margin-top:10px}
+#slots h3{font-size:21px;margin:14px 0 8px;color:#fff}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;margin-bottom:22px}
 .row.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.tk{-webkit-mask:radial-gradient(9px at 0 var(--y),#0000 96%,#000) 100% 0/51% 100% no-repeat,radial-gradient(9px at 100% var(--y),#0000 96%,#000) 0 0/51% 100% no-repeat;-webkit-mask:radial-gradient(9px at 0 var(--y),#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(9px at 100% var(--y),#0000 96%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(9px at 0 var(--y),#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(9px at 100% var(--y),#0000 96%,#000) 100% 0/51% 100% no-repeat}
-.row button{min-height:104px;padding:10px 6px;border:0;border-radius:18px;font:inherit;font-size:14px;line-height:1.5;cursor:pointer}
+.row button{min-height:104px;padding:10px 6px;border:0;border-radius:18px;font:inherit;font-size:14px;line-height:1.5;cursor:pointer;background:linear-gradient(#fff,#f3ecd4 60%,#e2d6b0);color:#1b2114;box-shadow:inset 0 2px 0 #fff,0 6px 0 #9c8c5c,0 12px 18px #0007;transition:transform .1s,box-shadow .1s}
 .row b{display:block;font-size:clamp(20px,5.2vw,25px);font-weight:600;line-height:1.4}
-.row i{display:block;width:fit-content;margin:5px auto 0;padding:1px 16px;border-radius:99px;background:#176b2c;color:#fff;font-style:normal;font-weight:600}
+.row i{display:block;width:fit-content;margin:5px auto 0;padding:1px 16px;border-radius:99px;background:var(--green);color:#fff;font-style:normal;font-weight:600}
 .row [aria-pressed=true] i{background:#241a02;color:#ffe680}
+.row button.wa{background:linear-gradient(#3ecf63,#1c8f3c 55%,#147331);color:#fff;box-shadow:inset 0 2px 0 #a4f3b5,0 6px 0 #0b4a1e,0 12px 20px #0006}
+.row button.wa b{color:#fff}
+.row button.wa i{background:#fff;color:#147331}
 .row button:disabled{background:#06240fb8;color:#a9c3a8;box-shadow:none;cursor:default}
 .row button:disabled b{font-weight:400;text-decoration:line-through}
-.tk{--y:104px;border-radius:22px;background:linear-gradient(#fffdf4,#f1e9cf);color:#14170f;overflow:hidden}
+.tk{border-radius:22px;background:linear-gradient(#fffdf4,#f1e9cf);color:#14170f;overflow:hidden}
 .tk header{height:104px;background:#101310;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:2px dashed #f2d35b88}
 .tk header img{height:84px;width:auto}
-.tk header span{font-size:19px;font-weight:600;color:#f2d35b}
-.tk div{padding:20px 24px 26px}
-#book .tk p{color:#4b5042;font-size:15px}
+.tk header span{font-size:19px;font-weight:600;color:var(--gold)}
+.tk>div{padding:20px 24px 26px}
+.tk p{color:#4b5042!important;font-size:15px}
 .tk h3{font-size:27px;margin:2px 0 18px;white-space:pre-line}
 .tk .btn{width:100%;padding-inline:12px;background:linear-gradient(#3ecf63,#1c8f3c 55%,#147331);color:#fff;text-shadow:0 1px 2px #0008;box-shadow:inset 0 2px 0 #a4f3b5,0 6px 0 #0b4a1e,0 12px 20px #0004;margin-bottom:20px}
 .tk .btn:active{box-shadow:inset 0 2px 0 #a4f3b5,0 1px 0 #0b4a1e}
-.steps{background:linear-gradient(#0b0d0a,#0b0d0ab8 35%,#0b0d0ad0),url(img/night.webp) 50% 45%/cover;padding-block:72px}.steps p{color:#eef0e4}
-ol{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
-li h3{font-size:22px;color:var(--gold)}
+.tk .btn.off{opacity:.45;pointer-events:none}
+.cup{padding-block:64px;background:linear-gradient(#0b0d0a,#0b0d0acc 30%,#0b0d0acc),url(https://urm-alkubra.github.io/img/night.webp) 50% 45%/cover;text-align:center}
+.cup .big{font-size:56px}
+.cup h2{color:var(--gold)}
+.cup p{color:#eef0e4;max-width:640px;margin:10px auto 0;line-height:1.9}
+.cup .badge{display:inline-block;margin-top:12px;background:rgba(242,211,91,.14);border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 16px;font-weight:600;font-size:14px}
+.cup .btn{margin-top:22px}
+.steps{padding-block:64px}
+.steps ol{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
+.steps li h3{font-size:22px;color:var(--gold);margin-bottom:4px}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.photos img{display:block;width:100%;height:100%;object-fit:cover;border-radius:20px;aspect-ratio:4/3}
+.photos img:first-child{grid-column:1/-1;aspect-ratio:16/9;object-position:50% 25%}
+.map{margin:18px 0 6px;border-radius:20px;overflow:hidden;border:2px solid #f2d35b66;background:var(--card)}
+.map iframe{display:block;width:100%;height:clamp(300px,45vw,440px);border:0}
 footer{padding-block:34px}
-footer .in{display:flex;flex-wrap:wrap;gap:16px 12px;align-items:center}
+footer .in{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 footer h3{font-size:22px;flex:1 1 100%}
-footer a{color:var(--ink);padding:10px 0}
 footer p{flex-basis:100%;font-size:14px}
-footer .so{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 20px 8px 22px;border-radius:16px;background:var(--c);color:#fff;font-weight:600;text-decoration:none;box-shadow:inset 0 2px 0 #fff5,0 5px 0 color-mix(in srgb,var(--c),#000 45%);transition:transform .1s,box-shadow .1s}
-footer .so:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #fff5,0 1px 0 color-mix(in srgb,var(--c),#000 45%)}
-.so i{width:24px;height:24px;background:#fff;-webkit-mask:var(--i) 50%/contain no-repeat;mask:var(--i) 50%/contain no-repeat}
+.so{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:8px 22px;border-radius:16px;color:#fff;font-weight:600;text-decoration:none}
+.so.wa{background:#1c8f3c}.so.ig{background:#b03a7c}.so.fb{background:#2b5cb8}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .tk :focus-visible{outline-color:#14170f}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.row.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -96,77 +105,110 @@ footer .so:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #fff5,0 1px
 </style>
 </head>
 <body>
-<div dir="rtl" lang="ar">
 <header class="hero">
-<picture><source media="(max-aspect-ratio:1/1)" srcset="img/night-phone.webp"><img class="bg" src="img/sunset.webp" alt="ملعب أورم الكبرى من الجو والأضواء شغّالة" fetchpriority="high"></picture>
-<h1><img src="img/logo.webp" width="900" height="608" alt="ملعب أورم الكبرى"></h1>
-<div class="cta"><p>جمّع فريقك واحجز وقتك</p><a class="btn" href="#book">احجز موعدك</a></div>
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="https://urm-alkubra.github.io/img/night-phone.webp"><img class="bg" src="https://urm-alkubra.github.io/img/sunset.webp" alt="ملعب أورم الكبرى والأضواء شغّالة"></picture>
+  <h1><img src="https://urm-alkubra.github.io/img/logo.webp" alt="ملعب أورم الكبرى"></h1>
+  <div class="claim">أكبر ملعب سداسي بحلب ⚽ كفر تعال — مفتوح ٢٤ ساعة</div>
+  <div class="cta"><p>جمّع فريقك واحجز وقتك</p><a class="btn" href="#book">احجز موعدك</a> <a class="btn dir" href="https://maps.app.goo.gl/vDiZ5w7BBUaqfyiZ8?g_st=ic" target="_blank" rel="noopener">📍 وين الملعب؟</a></div>
 </header>
-<main id="book" class="band"><svg class="lines" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="5" aria-hidden="true"><path d="M-900 500h2800"/><circle cx="500" cy="500" r="230"/></svg><div class="in">
-<h2>اختار موعدك</h2><p>اكبس عاليوم، وبعدين اكبس عالوقت اللي بدّك ياه. مدة الحجز ساعة ونص، بتوقيت سوريا.</p>
-<div id="days" role="group" aria-label="اختار اليوم"></div>
-<div class="grid"><div id="slots" role="group" aria-label="اختار الوقت"></div>
-<div class="tk" aria-live="polite"><header><span>طلب حجز</span><img src="img/logo.webp" alt=""></header><div><p id="lab"></p><h3 id="pick"></h3><a id="go" class="btn" target="_blank" rel="noopener"></a><p id="hint"></p></div></div></div>
-</div></main>
-<section class="band" style="padding-block:0 56px"><div class="in"><h2>شوف الملعب</h2><div class="photos"><img loading="lazy" src="img/yard.webp" alt="الملعب والساحة والجلسات بالليل"><img loading="lazy" src="img/sunset.webp" alt="الملعب وقت الغروب"><img loading="lazy" src="img/night.webp" alt="الملعب بالليل من الجو"></div></div></section>
-<section id="map" class="band" style="padding-block:0 64px"><div class="in"><h2>وين الملعب</h2><p>أورم الكبرى، ريف حلب</p>
-<div class="map"><iframe src="https://www.google.com/maps?q=36.1412195,36.9308656&amp;hl=ar&amp;z=16&amp;t=k&amp;output=embed" title="موقع ملعب أورم الكبرى على الخريطة" loading="lazy" allowfullscreen></iframe></div>
-<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.1412195,36.9308656&amp;destination_place_id=ChIJ59TNfwBnJRURxS1QKxQU4Fc">دلّني عالطريق</a></div></section>
-<section class="steps band"><div class="in"><h2>كيف بتحجز</h2><ol><li><h3>اختار</h3><p>اليوم والوقت الفاضي اللي بيناسب فريقك.</p></li><li><h3>ابعت الطلب</h3><p>برسالة واتساب جاهزة، زيد عليها اسمك وابعتها.</p></li><li><h3>استنّى التأكيد</h3><p>الحجز بيتثبّت بعد ما نردّ عليك.</p></li></ol></div></section>
-<footer class="band"><div class="in"><h3>ملعب أورم الكبرى</h3><a target="_blank" rel="noopener" class="so" style="--c:#1c8f3c;--i:url(https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/svgs/brands/whatsapp.svg)" href="https://wa.me/963966555327"><i aria-hidden="true"></i>واتساب <span dir="ltr">0966 555 327</span></a><a class="so" style="--c:#c13584;--i:url(https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/svgs/brands/instagram.svg)" target="_blank" rel="noopener" href="https://www.instagram.com/urm.alkobra?knvt=cDU1YXF1dXl0OHpj&amp;utm_source=qr"><i aria-hidden="true"></i>إنستغرام</a><a class="so" style="--c:#1877f2;--i:url(https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/svgs/brands/facebook-f.svg)" target="_blank" rel="noopener" href="https://www.facebook.com/share/1Bs8Rae1wi/?mibextid=wwXIfr"><i aria-hidden="true"></i>فيسبوك</a><p>آخر تحديث للمواعيد: <span id="upd"></span></p></div></footer>
-</div>
+
+<main id="book" class="band">
+  <svg class="lines" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="5" aria-hidden="true"><path d="M-900 500h2800"/><circle cx="500" cy="500" r="230"/></svg>
+  <div class="in">
+    <h2>اختار موعدك</h2>
+    <p>اكبس عاليوم، وبعدين اكبس عالوقت اللي بدّك ياه. مدة الحجز ساعة ونص، بتوقيت سوريا.</p>
+    <div id="days" role="group" aria-label="اختار اليوم"></div>
+    <div class="grid">
+      <div id="slots" role="group" aria-label="اختار الوقت"></div>
+      </div>
+  </div>
+</main>
+
+<section class="cup band">
+  <div class="in">
+    <div class="big">🏆</div>
+    <h2>بطولة الشهباء</h2>
+    <p>أقوى بطولة سداسي بالمنطقة راجعة! جهّز فريقك ونافس على الكأس بملعب أورم الكبرى.<br>البطولة تبدأ يوم الاثنين 11 يناير 2027</p>
+    <div><span class="badge">التسجيل مفتوح الآن — الأماكن محدودة</span></div>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/963966555327?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%B3%D8%AC%D9%91%D9%84%20%D9%81%D8%B1%D9%8A%D9%82%D9%8A%20%D8%A8%D8%A8%D8%B7%D9%88%D9%84%D8%A9%20%D8%A7%D9%84%D8%B4%D9%87%D8%A8%D8%A7%D8%A1.%20%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%81%D8%B1%D9%8A%D9%82%3A%20">سجّل فريقك عالواتساب</a>
+  </div>
+</section>
+
+<section class="steps band">
+  <div class="in">
+    <h2>كيف بتحجز؟</h2>
+    <ol>
+      <li><h3>١ — اختار الموعد</h3><p>شوف الأيام والأوقات الفاضية فوق واختار اللي بناسبك.</p></li>
+      <li><h3>٢ — ابعت الطلب</h3><p>اكبس زر الواتساب وابعت الرسالة الجاهزة باسمك.</p></li>
+      <li><h3>٣ — العب</h3><p>منأكدلك الحجز برسالة رد، وبتجي بموعدك. أهلاً وسهلاً فيك!</p></li>
+    </ol>
+    <div class="photos">
+      <img src="https://urm-alkubra.github.io/img/sunset.webp" alt="ملعب أورم الكبرى وقت الغروب">
+      <img src="https://urm-alkubra.github.io/img/night.webp" alt="الملعب بالليل">
+      <img src="https://urm-alkubra.github.io/img/yard.webp" alt="أرضية الملعب">
+    </div>
+    <div class="map"><iframe title="خريطة ملعب أورم الكبرى" loading="lazy" src="https://maps.google.com/maps?q=36.1412195,36.9308656&z=15&output=embed"></iframe></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <h3>ملعب أورم الكبرى — كفر تعال</h3>
+    <a class="so wa" href="https://wa.me/963966555327" target="_blank" rel="noopener">واتساب 0966555327</a>
+    <a class="so ig" href="https://www.instagram.com/urm.alkobra" target="_blank" rel="noopener">إنستغرام</a>
+    <a class="so fb" href="https://www.facebook.com/profile.php?id=61579536714973" target="_blank" rel="noopener">فيسبوك</a>
+    <a class="so fb" style="background:#8a6d1f" href="https://maps.app.goo.gl/vDiZ5w7BBUaqfyiZ8?g_st=ic" target="_blank" rel="noopener">📍 الاتجاهات</a>
+    <p>مفتوح ٢٤ ساعة — الحجز ساعة ونص — أكبر ملعب سداسي بحلب ⚽</p>
+  </div>
+</footer>
+
 <script>
-{
-// رقم الواتساب بالصيغة الدولية بدون +
-const WA="963966555327";
-// دقايق من بداية اليوم؛ 1440 وما فوق = بعد نص الليل. الحجوزات بملف schedule.json
-const TIMES=[810,900,990,1080,1170,1260,1350,1440,1530,1620];
-let BUSY={};
-const W=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-const $=id=>document.getElementById(id);
-const wd=d=>W[new Date(d+"T00:00:00Z").getUTCDay()];
-const dm=d=>+d.slice(8)+"/"+ +d.slice(5,7);
-const f=m=>{const h=Math.floor(m/60)%24;return (h%12||12)+":"+String(m%60).padStart(2,"0")+(h>=12?" م":" ص")};
-const from=i=>f(TIMES[i]);
-const to=i=>f(TIMES[i]+90);
-const next=d=>new Date(Date.parse(d+"T00:00:00Z")+864e5).toISOString().slice(0,10);
-const late=i=>TIMES[i]>=1440;
-const when=(d,i)=>late(i)?`ليلة ${wd(d)} ع${wd(next(d))} (${dm(next(d))} بعد نص الليل)`:`${wd(d)} ${dm(d)}`;
-const open=d=>TIMES.map((t,i)=>i).filter(i=>Date.parse(d+"T00:00:00+03:00")+TIMES[i]*6e4>Date.now());
-const free=d=>open(d).filter(i=>!BUSY[d].includes(i));
-let days=[],cur,sel=null,msg="";
-const cnt=n=>n?(n==1?"موعد فاضي":n==2?"موعدين فاضيين":n+" فاضيين"):"مليان";
-const draw=()=>{
-  for(const b of $("days").children)b.setAttribute("aria-pressed",b.dataset.d===cur);
-  $("slots").innerHTML=!cur?"":[["العصر",0,3],["المسا",3,7],["بعد نص الليل",7,10]].map(([t,a,z])=>{const l=open(cur).filter(i=>i>=a&&i<z);return l.length?`<h3>${t}</h3><div class="row ${z-a==4?"four":""}">`+l.map(i=>{const x=BUSY[cur].includes(i);return `<button data-i="${i}" ${x?"disabled":`aria-pressed="${sel===i}"`}><b>${from(i)}</b>${x?"محجوز":"لـ "+to(i)+`<i>${sel===i?"اخترته":"احجز"}</i>`}</button>`}).join("")+"</div>":""}).join("");
-  const on=sel!==null;$("go").hidden=!on;
-  $("lab").textContent=!cur?"المواعيد الجديدة لسا ما نزلت":on?"موعدك":wd(cur)+" "+dm(cur);
-  $("pick").textContent=!cur?"راسلنا عالإنستغرام أو الفيسبوك":on?`${when(cur,sel)}\nمن ${from(sel)} لـ ${to(sel)}`:free(cur).length?"اختار وقت فاضي":"هاليوم مليان، جرّب يوم تاني";
-  $("hint").textContent="";
-  if(on){
-    msg=`مرحبا، بدي أحجز ملعب أورم الكبرى، ${when(cur,sel)}، من ${from(sel)} لـ ${to(sel)}. الاسم: `;
-    $("go").textContent="اطلب الحجز عالواتساب";
-    $("go").href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-    $("hint").textContent="اكتب اسمك بآخر الرسالة وابعتها.";
-  }
-};
-$("days").onclick=e=>{const b=e.target.closest("button");if(b){cur=b.dataset.d;sel=null;draw()}};
-$("slots").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled){sel=+b.dataset.i;draw();$("slots").querySelector(`[data-i="${sel}"]`).focus({preventScroll:true});$("go").scrollIntoView({block:"nearest"})}};
-const show=j=>{
-  BUSY=j.days;days=Object.keys(BUSY).sort().filter(d=>open(d).length);
-  cur=days.find(d=>free(d).length)||days[0];
-  $("upd").textContent=dm(j.updated.slice(0,10))+"، الساعة "+f(+j.updated.slice(11,13)*60+ +j.updated.slice(14,16));
-  $("days").innerHTML=days.map(d=>{const n=free(d).length;return `<button data-d="${d}" class="${n?"":"full"}">${wd(d)}<b dir="ltr">${dm(d)}</b><small>${cnt(n)}</small></button>`}).join("");
-  draw();
-};
-fetch("schedule.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(show).catch(()=>{
-  $("lab").textContent="ما قدرنا نحمّل المواعيد";$("pick").textContent="اسألنا عن الوقت الفاضي";
-  $("go").textContent="راسلنا عالواتساب";$("go").href="https://wa.me/"+WA;
-});
+const WA = "963966555327";
+// دقايق من بداية اليوم؛ 1440 وما فوق = بعد نص الليل، و1710 = الفجر
+const TIMES = [540,630,720,810,900,990,1080,1170,1260,1350,1440,1530,1620,1710];
+let BUSY = {};
+const WD = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const $ = id => document.getElementById(id);
+const wd = d => WD[new Date(d+"T00:00:00Z").getUTCDay()];
+const dm = d => (+d.slice(8)) + "/" + (+d.slice(5,7));
+const next = d => new Date(Date.parse(d+"T00:00:00Z")+864e5).toISOString().slice(0,10);
+function fmt(mins){ let h = Math.floor(mins/60)%24, m = mins%60; let per; if(mins>=1800) per = "صباحاً"; else if(mins>=1710) per = "فجراً"; else if(mins>=1440) per = "بعد منتصف الليل"; else if(h<12) per = "صباحاً"; else if(h<14) per = "ظهراً"; else if(h<18) per = "عصراً"; else per = "مساءً"; let h12 = h%12; if(h12===0) h12 = 12; return h12 + ":" + String(m).padStart(2,"0") + " " + per; }
+const late = i => TIMES[i] >= 1440;
+const when = (d,i) => late(i) ? `ليلة ${wd(d)} ع${wd(next(d))} (${dm(next(d))})` : `${wd(d)} ${dm(d)}`;
+const open = d => TIMES.map((t,i)=>i).filter(i => Date.parse(d+"T00:00:00+03:00") + TIMES[i]*6e4 > Date.now());
+const free = d => open(d).filter(i => !(BUSY[d]||[]).includes(i));
+let days = [], cur = null, sel = null;
+function waLink(){
+  const msg = `مرحبا، بدي أحجز ملعب أورم الكبرى، ${when(cur,sel)}، من ${fmt(TIMES[sel])} لـ ${fmt(TIMES[sel]+90)}. الاسم: `;
+  return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
 }
+function draw(){
+  $("days").innerHTML = days.map(s=>{
+    const n = free(s).length;
+    return `<button data-d="${s}" aria-pressed="${s===cur}" class="${n===0?"full":""}"><b>${dm(s)}</b>${wd(s)}<small>${n===0?"مليان":n + " أوقات فاضية"}</small></button>`;
+  }).join("");
+  const groups = [["الصباح",0,2],["الظهر والعصر",2,6],["المساء",6,10],["بعد منتصف الليل",10,13],["الفجر",13,14]];
+  $("slots").innerHTML = !cur ? "" : groups.map(([t,a,z])=>{
+    const l = open(cur).filter(i=>i>=a && i<z);
+    if(!l.length) return "";
+    return `<h3>${t}</h3><div class="row ${z-a===4?"four":""}">` + l.map(i=>{
+      const busy = (BUSY[cur]||[]).includes(i);
+      if(busy) return `<button data-i="${i}" disabled><b>${fmt(TIMES[i])}</b><i>محجوز</i></button>`;
+      if(sel===i) return `<button data-i="${i}" class="wa" aria-pressed="true"><b>${fmt(TIMES[i])}</b><i>📲 احجز عالواتساب</i></button>`;
+      return `<button data-i="${i}" aria-pressed="false"><b>${fmt(TIMES[i])}</b><i>لـ ${fmt(TIMES[i]+90)}</i></button>`;
+    }).join("") + "</div>";
+  }).join("");
+}
+$("days").onclick = e => { const b = e.target.closest("[data-d]"); if(b){ cur = b.dataset.d; sel = null; draw(); $("slots").scrollIntoView({block:"nearest",behavior:"smooth"}); } };
+$("slots").onclick = e => { const b = e.target.closest("[data-i]"); if(!b || b.disabled) return; const i = +b.dataset.i; if(sel === i){ window.open(waLink(), "_blank"); } else { sel = i; draw(); } };
+fetch("schedule.json", {cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{
+  BUSY = j.days || {};
+  days = Object.keys(BUSY).sort().filter(d => open(d).length);
+  cur = days.find(d => free(d).length) || days[0] || null;
+  draw();
+}).catch(()=>{ $("slots").innerHTML = '<p style="color:#f8f4e6">ما قدرنا نحمّل المواعيد هلق. <a href="https://wa.me/963966555327" style="color:#f2d35b">راسلنا عالواتساب</a> ومنقلك الأوقات الفاضية.</p>'; });
 </script>
 <script>
-// عداد الزيارات: مرة وحدة لكل زيارة. الرقم بصفحة visits.html، والجهاز اللي بيفتحها ما بينحسب
 if(location.hostname==="urm-alkubra.github.io"){
   let seen=false;
   try{seen=localStorage.getItem("owner")||sessionStorage.getItem("v");sessionStorage.setItem("v","1")}catch(e){}
