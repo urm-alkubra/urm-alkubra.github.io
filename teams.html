@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="شوف الفرق بملعب أورم الكبرى وانضم لفريق.">
+<meta name="theme-color" content="#0b0d0a">
+<link rel="icon" href="img/logo.webp">
+<title>الفرق | ملعب أورم الكبرى</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=El+Messiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f8f4e6;--gold:#f2d35b;--green:#176b2c}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{min-height:100vh;color:var(--ink);font:400 16px/1.7 Alexandria,Tahoma,sans-serif;background:repeating-linear-gradient(#11501f 0 90px,#0d4319 90px 180px)}
+header{background:#0b0d0a;border-bottom:2px solid #f2d35b66;padding:12px 16px}
+header div,main{max-width:680px;margin:auto}
+header div{display:flex;align-items:center;justify-content:space-between}
+header img{height:72px;width:auto;display:block}
+main{padding:28px 16px 64px}
+h1,h2{font-family:"El Messiri",Tahoma,serif;line-height:1.3}
+h1{font-size:38px}h2{font-size:24px;margin:28px 0 10px}
+main>p{color:#dcebd6}
+button,.back{font:inherit;cursor:pointer;border:0;text-decoration:none;transition:transform .1s,box-shadow .1s}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:6px 20px;border-radius:14px;font-weight:600}
+.back,.team{background:linear-gradient(#fff,#f3ecd4 60%,#e2d6b0);color:#1b2114;box-shadow:inset 0 2px 0 #fff,0 6px 0 #9c8c5c,0 12px 18px #0007}
+.team{display:block;width:100%;text-align:right;border-radius:20px;padding:16px 18px;margin-top:20px}
+.team b{display:block;font-size:23px;line-height:1.4;overflow-wrap:anywhere}
+.team span{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;margin-top:8px}
+.go{background:var(--green);color:#fff;border-radius:99px;padding:3px 18px;font-style:normal;font-weight:600}
+.team.full .go{background:#a03020}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dots i{width:22px;height:22px;border-radius:50%;border:2px solid #176b2c}
+.dots i.on{background:#176b2c}
+.big{display:block;width:100%;min-height:62px;margin-top:24px;border-radius:18px;font-size:19px;font-weight:600;background:linear-gradient(#fff3b0,#f4d251 45%,#d9a520);color:#2a1d02;box-shadow:inset 0 2px 0 #fffbe0,0 7px 0 #7d560a,0 18px 34px #0008}
+button:active,.back:active{transform:translateY(5px);box-shadow:0 1px 0 #7d560a}
+button:disabled{opacity:.6;cursor:default}
+.card{background:linear-gradient(#fffdf4,#f1e9cf);color:#14170f;border-radius:22px;padding:20px;margin-top:20px}
+.card .dots i{width:30px;height:30px}
+.count{font-size:21px;font-weight:600}
+ol{list-style:none;padding:0;margin-top:14px}
+li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #0002;font-size:18px;overflow-wrap:anywhere}
+li em{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-weight:600}
+li.free{color:#5d624f}li.free em{background:none;border:2px dashed #7c826c;color:#5d624f}
+label{display:block;font-weight:600;margin-top:14px}
+input{width:100%;min-height:54px;margin-top:4px;padding:8px 14px;border:2px solid #9c8c5c;border-radius:14px;font:inherit;font-size:18px;background:#fff;color:#14170f}
+.hint{font-size:14px;color:#4b5042;margin-top:12px}
+.msg{margin-top:20px;border-radius:16px;padding:14px 18px;font-weight:600;background:#fff3b0;color:#2a1d02}
+.msg:empty{display:none}input.hp{display:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}.card :focus-visible{outline-color:#14170f}
+</style>
+</head>
+<body>
+<header><div><img src="img/logo.webp" alt="ملعب أورم الكبرى"><a class="back" id="back" href="./">رجوع</a></div></header>
+<main><div id="view"></div><div class="msg" id="msg" role="status"></div></main>
+<script>
+const API = "";  // رابط حفظ الفرق
+const SIZE = 6;
+const DEMO = !API;
+let teams = [], busy = false;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const left = t => SIZE - t.players.length;
+const leftText = n => n < 1 ? "الفريق مكتمل" : n === 1 ? "باقي لاعب واحد" : n === 2 ? "باقي لاعبَين" : `باقي ${n} لاعبين`;
+const dots = t => `<div class="dots" aria-hidden="true">${Array.from({length:SIZE},(_,i)=>`<i class="${i<t.players.length?"on":""}"></i>`).join("")}</div>`;
+const fields = `<label>اسمك<input name="name" required minlength="2" maxlength="30" autocomplete="name"></label>
+<label>رقم موبايلك<input name="phone" type="tel" inputmode="tel" dir="ltr" required maxlength="20" autocomplete="tel"></label>
+<input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="hint">اسمك بيظهر بالفريق. رقمك بتشوفه إدارة الملعب بس.</p>`;
+function draw(){
+  const h = location.hash.slice(1), v = $("view"), t = teams.find(x => x.id === h);
+  $("back").href = h ? "#" : "./";
+  if(h === "new"){
+    v.innerHTML = `<h1>فريق جديد</h1><form class="card" data-act="create"><label>اسم الفريق<input name="team" required minlength="2" maxlength="30"></label>${fields}<button class="big">اعمل الفريق</button></form>`;
+  } else if(t){
+    const n = left(t);
+    v.innerHTML = `<h1>${esc(t.name)}</h1><div class="card"><div class="count">${t.players.length} من ${SIZE} — ${leftText(n)}</div>${dots(t)}
+<ol>${Array.from({length:SIZE},(_,i)=> t.players[i] ? `<li><em>${i+1}</em>${esc(t.players[i])}</li>` : `<li class="free"><em>${i+1}</em>مكان فاضي</li>`).join("")}</ol></div>` +
+    (n > 0 ? `<h2>انضم للفريق</h2><form class="card" data-act="join" data-id="${esc(t.id)}">${fields}<button class="big">انضم للفريق</button></form>` : "");
+  } else {
+    v.innerHTML = `<h1>الفرق</h1><p>اكبس عالفريق لتشوف لاعبيه وتنضم إله.</p>` +
+    (teams.map(t => `<button class="team ${left(t)<1?"full":""}" data-id="${esc(t.id)}"><b>${esc(t.name)}</b>${dots(t)}<span>${t.players.length} من ${SIZE} — ${leftText(left(t))}<i class="go">${left(t)<1?"شوف الفريق":"ادخل وانضم"}</i></span></button>`).join("") || `<p>لسا ما في فرق. كون أول واحد!</p>`) +
+    `<button class="big" data-id="new">+ اعمل فريق جديد</button>`;
+  }
+}
+async function call(body){
+  if(DEMO){
+    if(body.act === "join") teams.find(t => t.id === body.id).players.push(body.name);
+    return {ok:true, teams};
+  }
+  const r = await fetch(API, body ? {method:"POST", body:JSON.stringify(body)} : {});
+  if(!r.ok) throw 0;
+  return r.json();
+}
+$("view").onclick = e => { const b = e.target.closest("button[data-id]"); if(b) location.hash = b.dataset.id; };
+$("view").onsubmit = async e => {
+  e.preventDefault(); if(busy) return;
+  const f = e.target, act = f.dataset.act, d = Object.fromEntries(new FormData(f)), btn = f.querySelector("button");
+  busy = btn.disabled = true; btn.textContent = "لحظة..."; $("msg").textContent = "";
+  let m;
+  try{
+    const r = await call({act, id:f.dataset.id, ...d});
+    if(r.teams) teams = r.teams;
+    if(r.ok){ m = act === "join" ? "تم! صرت بالفريق ⚽" : "وصل طلبك! الفريق بيظهر بعد موافقة الملعب.";
+      if(act === "create") history.replaceState(null, "", "#"); draw(); }
+    else m = r.error || "ما زبطت، جرّب مرة تانية.";
+  }catch(_){ m = "ما قدرنا نحفظ. تأكد من النت وجرّب مرة تانية."; }
+  busy = false;
+  if(btn.isConnected){ btn.disabled = false; btn.textContent = act === "join" ? "انضم للفريق" : "اعمل الفريق"; }
+  $("msg").textContent = m; $("msg").scrollIntoView({block:"center"});
+};
+onhashchange = () => { $("msg").textContent = ""; draw(); scrollTo(0,0); };
+if(DEMO){
+  teams = [{id:"t1",name:"نسور أورم",players:["لاعب ١","لاعب ٢","لاعب ٣","لاعب ٤","لاعب ٥"]},{id:"t2",name:"أشبال أورم",players:["لاعب ١","لاعب ٢","لاعب ٣"]},{id:"t3",name:"أشبال حلب",players:["لاعب ١","لاعب ٢","لاعب ٣","لاعب ٤","لاعب ٥","لاعب ٦"]}];
+  draw();
+} else {
+  $("view").innerHTML = "<h1>الفرق</h1><p>عم نحمّل الفرق...</p>";
+  call().then(r => { teams = r.teams; draw(); }).catch(() => { $("view").innerHTML = "<h1>الفرق</h1><p>ما قدرنا نحمّل الفرق هلق. جرّب بعد شوي.</p>"; });
+}
+</script>
+</body>
+</html>
