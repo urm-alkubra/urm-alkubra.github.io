@@ -41,6 +41,14 @@ ol{list-style:none;padding:0;margin-top:14px}
 li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #0002;font-size:18px;overflow-wrap:anywhere}
 li em{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-weight:600}
 li.free{color:#5d624f}li.free em{background:none;border:2px dashed #7c826c;color:#5d624f}
+fieldset{border:0;padding:0;margin-top:16px}legend{font-weight:600;padding:0}
+.pick{display:flex;flex-wrap:wrap;gap:12px 8px;margin-top:6px}
+.pick label{position:relative;flex:1 1 64px;margin:0;cursor:pointer}
+.pick input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-height:50px;padding:4px 8px;border-radius:14px;background:linear-gradient(#fff,#f3ecd4 60%,#e2d6b0);box-shadow:inset 0 2px 0 #fff,0 5px 0 #9c8c5c,0 8px 12px #0003}
+.pick :checked+span{background:var(--green);color:#fff;transform:translateY(3px);box-shadow:0 2px 0 #0b4a1e}
+.pick :focus-visible+span{outline:3px solid #14170f;outline-offset:2px}
+.nm small{display:block;font-size:14px;line-height:1.5;color:#4b5042}
 label{display:block;font-weight:600;margin-top:14px}
 input{width:100%;min-height:54px;margin-top:4px;padding:8px 14px;border:2px solid #9c8c5c;border-radius:14px;font:inherit;font-size:18px;background:#fff;color:#14170f}
 .card h3{font-size:20px;margin-top:26px}
@@ -63,10 +71,16 @@ const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"
 const left = t => SIZE - t.players.length;
 const leftText = n => n < 1 ? "الفريق مكتمل" : n === 1 ? "بقي لاعب واحد" : n === 2 ? "بقي لاعبان" : `بقي ${n} لاعبين`;
 const dots = t => `<div class="dots" aria-hidden="true">${Array.from({length:SIZE},(_,i)=>`<i class="${i<t.players.length?"on":""}"></i>`).join("")}</div>`;
+const pick = (name, title, opts) => `<fieldset><legend>${title}</legend><div class="pick">${opts.map(o=>`<label><input type="radio" name="${name}" value="${o}" required><span>${o}</span></label>`).join("")}</div></fieldset>`;
+const who = p => typeof p === "string" ? {name:p} : p;
+const row = (x, i) => { const p = who(x); return `<li><em>${i+1}</em><span class="nm">${esc(p.name)}${p.pos||p.level ? `<small>${[p.pos, p.level && "المستوى: " + p.level].filter(Boolean).map(esc).join(" · ")}</small>` : ""}</span></li>`; };
 const fields = `<label>اسمك<input name="name" required minlength="2" maxlength="30" autocomplete="name"></label>
 <label>رقم هاتفك<input name="phone" type="tel" inputmode="tel" dir="ltr" required maxlength="20" autocomplete="tel"></label>
+<label>عمرك<input name="age" type="number" inputmode="numeric" min="6" max="80" required></label>
+${pick("pos","مركزك المفضل",["حارس","دفاع","وسط","هجوم"])}
+${pick("level","مستواك",["متوسط","جيد","ممتاز"])}
 <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-<p class="hint">يظهر اسمك في الفريق. أما رقمك فلا تراه إلا إدارة الملعب.</p>`;
+<p class="hint">يظهر في الفريق اسمك ومركزك ومستواك. أما رقمك وعمرك فلا تراهما إلا إدارة الملعب.</p>`;
 function draw(){
   const h = location.hash.slice(1), v = $("view"), t = teams.find(x => x.id === h);
   $("back").href = h ? "#" : "./";
@@ -75,7 +89,7 @@ function draw(){
   } else if(t){
     const n = left(t);
     v.innerHTML = `<h1>${esc(t.name)}</h1><div class="card"><div class="count">${t.players.length} من ${SIZE} — ${leftText(n)}</div>${dots(t)}
-<ol>${Array.from({length:SIZE},(_,i)=> t.players[i] ? `<li><em>${i+1}</em>${esc(t.players[i])}</li>` : `<li class="free"><em>${i+1}</em>مكان شاغر</li>`).join("")}</ol></div>` +
+<ol>${Array.from({length:SIZE},(_,i)=> t.players[i] ? row(t.players[i], i) : `<li class="free"><em>${i+1}</em>مكان شاغر</li>`).join("")}</ol></div>` +
     (n > 0 ? `<h2>انضم إلى الفريق</h2><form class="card" data-act="join" data-id="${esc(t.id)}">${fields}<button class="big">انضم إلى الفريق</button></form>` : "");
   } else {
     v.innerHTML = `<h1>الفرق</h1><p>اضغط على الفريق لترى لاعبيه وتنضم إليه.</p>` +
@@ -85,7 +99,7 @@ function draw(){
 }
 async function call(body){
   if(DEMO){
-    if(body.act === "join") teams.find(t => t.id === body.id).players.push(body.name);
+    if(body.act === "join") teams.find(t => t.id === body.id).players.push({name:body.name, pos:body.pos, level:body.level});
     return {ok:true, teams};
   }
   const r = await fetch(API, body ? {method:"POST", body:JSON.stringify(body)} : {});
@@ -113,7 +127,9 @@ $("view").onsubmit = async e => {
 };
 onhashchange = () => { $("msg").textContent = ""; draw(); scrollTo(0,0); };
 if(DEMO){
-  teams = [{id:"t1",name:"نسور أورم",players:["لاعب ١","لاعب ٢","لاعب ٣","لاعب ٤","لاعب ٥","لاعب ٦"]},{id:"t2",name:"أشبال أورم",players:["لاعب ١","لاعب ٢","لاعب ٣"]},{id:"t3",name:"أشبال حلب",players:["لاعب ١","لاعب ٢","لاعب ٣","لاعب ٤","لاعب ٥","لاعب ٦","لاعب ٧"]}];
+  const P = ["حارس","دفاع","دفاع","وسط","وسط","هجوم","هجوم"], L = ["جيد","ممتاز","متوسط"];
+  const mk = n => Array.from({length:n}, (_,i) => ({name:"لاعب " + "١٢٣٤٥٦٧"[i], pos:P[i], level:L[i%3]}));
+  teams = [{id:"t1",name:"نسور أورم",players:mk(6)},{id:"t2",name:"أشبال أورم",players:mk(3)},{id:"t3",name:"أشبال حلب",players:mk(7)}];
   draw();
 } else {
   $("view").innerHTML = "<h1>الفرق</h1><p>جارٍ تحميل الفرق...</p>";
