@@ -40,9 +40,9 @@ p{color:var(--soft)}
 .hero>*{position:relative;z-index:1}
 h1 img{display:block;width:min(66vw,330px);height:auto}
 .cta .btn{margin:0 4px 16px}
-.claim{display:flex;align-items:center;gap:10px;margin:12px 0 auto;font-size:clamp(15px,2vw,19px);font-weight:600;line-height:1.6;color:var(--gold);filter:drop-shadow(0 1px 3px #000)}
+.claim{display:flex;align-items:center;gap:10px;margin:12px 0 auto;max-width:100%;white-space:nowrap;font-size:clamp(12.5px,3.9vw,19px);font-weight:600;line-height:1.6;color:var(--gold);filter:drop-shadow(0 1px 3px #000)}
 .claim span{background:linear-gradient(#fff6c9,#f4d251 55%,#d9a520);-webkit-background-clip:text;background-clip:text;color:transparent}
-.claim::before,.claim::after{content:"";flex:none;width:clamp(16px,5vw,46px);height:2px;border-radius:2px;background:linear-gradient(90deg,#f4d25100,#f4d251)}
+.claim::before,.claim::after{content:"";flex:0 1 46px;width:46px;height:2px;border-radius:2px;background:linear-gradient(90deg,#f4d25100,#f4d251)}
 .claim::before{transform:scaleX(-1)}
 .cta p{color:#fff;font-size:clamp(20px,3vw,28px);font-weight:600;margin-bottom:14px;text-shadow:0 2px 10px #000}
 #book{position:relative;padding-block:56px 64px;background:linear-gradient(#0b0d0a,#0b0d0a00 130px,#0b0d0a00 calc(100% - 130px),#0b0d0a),radial-gradient(60% 420px at 12% 0,#f6ffd84d,#0000),radial-gradient(60% 420px at 88% 0,#f6ffd84d,#0000),repeating-linear-gradient(#11501f 0 90px,#0d4319 90px 180px)}
