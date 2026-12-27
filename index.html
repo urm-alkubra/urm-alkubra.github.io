@@ -85,6 +85,19 @@ h2{font-size:clamp(34px,5vw,46px)}
 .cup p{color:#eef0e4;max-width:640px;margin:10px auto 0;line-height:1.9}
 .cup .badge{display:inline-block;margin-top:12px;background:rgba(242,211,91,.14);border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 16px;font-weight:600;font-size:14px}
 .cup .btn{margin-top:22px}
+#cupbtn{border:0;font-family:inherit;cursor:pointer}
+#cupteams{max-width:640px;margin:26px auto 0;text-align:right}
+#cupteams h3{font-size:26px;color:var(--gold);text-align:center}
+#cupteams details{margin-top:18px;border-radius:20px;background:linear-gradient(#fff,#f3ecd4 60%,#e2d6b0);color:#1b2114;box-shadow:inset 0 2px 0 #fff,0 6px 0 #9c8c5c,0 12px 18px #0007}
+#cupteams summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:12px 18px;cursor:pointer;list-style:none;font-size:20px;font-weight:600;overflow-wrap:anywhere}
+#cupteams summary::-webkit-details-marker{display:none}
+#cupteams summary i{flex:none;background:var(--green);color:#fff;border-radius:99px;padding:3px 16px;font-size:15px;font-style:normal}
+#cupteams summary i::after{content:"شاهد اللاعبين"}
+#cupteams [open] summary i::after{content:"إغلاق"}
+#cupteams ol{list-style:none;margin:0;padding:0 18px 12px}
+#cupteams li{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #0002;font-size:17px;overflow-wrap:anywhere}
+#cupteams em{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-weight:600}
+[hidden]{display:none!important}
 .steps{padding-block:64px}
 .steps ol{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
 .steps li h3{font-size:22px;color:var(--gold);margin-bottom:4px}
@@ -132,6 +145,8 @@ footer p{flex-basis:100%;font-size:14px}
     <p>أقوى بطولة سداسية في المنطقة تعود من جديد! جهّز فريقك ونافس على الكأس في ملعب أورم الكبرى.<br>البطولة تبدأ يوم الاثنين 11 يناير 2027</p>
     <div><span class="badge">التسجيل مفتوح الآن — الأماكن محدودة</span></div>
     <a class="btn" target="_blank" rel="noopener" href="https://wa.me/963966555327?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D8%B1%D9%8A%D9%82%D9%8A%20%D9%81%D9%8A%20%D8%A8%D8%B7%D9%88%D9%84%D8%A9%20%D8%A7%D9%84%D8%B4%D9%87%D8%A8%D8%A7%D8%A1.%20%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%81%D8%B1%D9%8A%D9%82%3A%20">سجّل فريقك عبر الواتساب</a>
+    <div><button class="btn dir" id="cupbtn" type="button" aria-expanded="false" aria-controls="cupteams" hidden>🏆 الفرق المشاركة</button></div>
+    <div id="cupteams" hidden></div>
   </div>
 </section>
 
@@ -208,6 +223,17 @@ fetch("schedule.json", {cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r
   cur = days.find(d => free(d).length) || days[0] || null;
   draw();
 }).catch(()=>{ $("slots").innerHTML = '<p style="color:#f8f4e6">تعذّر تحميل المواعيد الآن. <a href="https://wa.me/963966555327" style="color:#f2d35b">راسلنا عبر الواتساب</a> وسنخبرك بالأوقات المتاحة.</p>'; });
+</script>
+<script>
+{
+  // فرق بطولة الشهباء: {name:"اسم الفريق", players:["لاعب", "لاعب"]}. الزر لا يظهر ما دامت القائمة فارغة.
+  const CUP = [];
+  const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  const btn = document.getElementById("cupbtn"), box = document.getElementById("cupteams");
+  btn.hidden = !CUP.length;
+  box.innerHTML = "<h3>الفرق المشاركة: " + CUP.length + "</h3>" + CUP.map(t => `<details><summary>${esc(t.name)}<i></i></summary><ol>${t.players.map((p,i)=>`<li><em>${i+1}</em>${esc(p)}</li>`).join("")}</ol></details>`).join("");
+  btn.onclick = () => { box.hidden = !box.hidden; btn.setAttribute("aria-expanded", !box.hidden); if(!box.hidden) box.scrollIntoView({block:"start",behavior:"smooth"}); };
+}
 </script>
 <script>
 if(location.hostname==="urm-alkubra.github.io"){
