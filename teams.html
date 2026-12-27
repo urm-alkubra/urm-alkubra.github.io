@@ -43,6 +43,7 @@ li em{flex:none;width:34px;height:34px;display:grid;place-items:center;border-ra
 li.free{color:#5d624f}li.free em{background:none;border:2px dashed #7c826c;color:#5d624f}
 label{display:block;font-weight:600;margin-top:14px}
 input{width:100%;min-height:54px;margin-top:4px;padding:8px 14px;border:2px solid #9c8c5c;border-radius:14px;font:inherit;font-size:18px;background:#fff;color:#14170f}
+.card h3{font-size:20px;margin-top:26px}
 .hint{font-size:14px;color:#4b5042;margin-top:12px}
 .msg{margin-top:20px;border-radius:16px;padding:14px 18px;font-weight:600;background:#fff3b0;color:#2a1d02}
 .msg:empty{display:none}input.hp{display:none}
@@ -54,7 +55,7 @@ input{width:100%;min-height:54px;margin-top:4px;padding:8px 14px;border:2px soli
 <main><div id="view"></div><div class="msg" id="msg" role="status"></div></main>
 <script>
 const API = "";  // رابط حفظ الفرق
-const SIZE = 8;
+const SIZE = 7;
 const DEMO = !API;
 let teams = [], busy = false;
 const $ = id => document.getElementById(id);
@@ -70,7 +71,7 @@ function draw(){
   const h = location.hash.slice(1), v = $("view"), t = teams.find(x => x.id === h);
   $("back").href = h ? "#" : "./";
   if(h === "new"){
-    v.innerHTML = `<h1>فريق جديد</h1><form class="card" data-act="create"><label>اسم الفريق<input name="team" required minlength="2" maxlength="30"></label>${fields}<button class="big">أنشئ الفريق</button></form>`;
+    v.innerHTML = `<h1>فريق جديد</h1><form class="card" data-act="create"><label>اسم الفريق<input name="team" required minlength="2" maxlength="30"></label>${fields}<h3>أسماء رفاقك (اختياري)</h3><p class="hint">اكتب من تعرفه منهم، واترك الباقي فارغاً لينضم إليه غيرهم.</p>${Array.from({length:SIZE-1},(_,i)=>`<label>اللاعب ${i+2}<input name="mate" maxlength="30" autocomplete="off"></label>`).join("")}<button class="big">أنشئ الفريق</button></form>`;
   } else if(t){
     const n = left(t);
     v.innerHTML = `<h1>${esc(t.name)}</h1><div class="card"><div class="count">${t.players.length} من ${SIZE} — ${leftText(n)}</div>${dots(t)}
@@ -95,6 +96,8 @@ $("view").onclick = e => { const b = e.target.closest("button[data-id]"); if(b) 
 $("view").onsubmit = async e => {
   e.preventDefault(); if(busy) return;
   const f = e.target, act = f.dataset.act, d = Object.fromEntries(new FormData(f)), btn = f.querySelector("button");
+  delete d.mate;
+  if(act === "create") d.mates = new FormData(f).getAll("mate").map(x => x.trim()).filter(Boolean);
   busy = btn.disabled = true; btn.textContent = "لحظة..."; $("msg").textContent = "";
   let m;
   try{
@@ -110,7 +113,7 @@ $("view").onsubmit = async e => {
 };
 onhashchange = () => { $("msg").textContent = ""; draw(); scrollTo(0,0); };
 if(DEMO){
-  teams = [{id:"t1",name:"نسور أورم",players:["لاعب ١","لاعب ٢","لاعب ٣","لاعب ٤","لاعب ٥","لاعب ٦","لاعب ٧"]},{id:"t2",name:"أشبال أورم",players:["لاعب ١","لاعب ٢","لاعب ٣"]},{id:"t3",name:"أشبال حلب",players:["لاعب ١","لاعب ٢","لاعب ٣","لاعب ٤","لاعب ٥","لاعب ٦","لاعب ٧","لاعب ٨"]}];
+  teams = [{id:"t1",name:"نسور أورم",players:["لاعب ١","لاعب ٢","لاعب ٣","لاعب ٤","لاعب ٥","لاعب ٦"]},{id:"t2",name:"أشبال أورم",players:["لاعب ١","لاعب ٢","لاعب ٣"]},{id:"t3",name:"أشبال حلب",players:["لاعب ١","لاعب ٢","لاعب ٣","لاعب ٤","لاعب ٥","لاعب ٦","لاعب ٧"]}];
   draw();
 } else {
   $("view").innerHTML = "<h1>الفرق</h1><p>جارٍ تحميل الفرق...</p>";
