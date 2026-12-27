@@ -64,6 +64,7 @@ input{width:100%;min-height:54px;margin-top:4px;padding:8px 14px;border:2px soli
 <script>
 const API = "";  // رابط حفظ الفرق
 const SIZE = 7;
+const SOON = !API && location.hostname === "urm-alkubra.github.io";  // لا أسماء تجريبية على الموقع الحقيقي
 const DEMO = !API;
 let teams = [], busy = false;
 const $ = id => document.getElementById(id);
@@ -125,7 +126,9 @@ $("view").onsubmit = async e => {
   $("msg").textContent = m; $("msg").scrollIntoView({block:"center"});
 };
 onhashchange = () => { $("msg").textContent = ""; draw(); scrollTo(0,0); };
-if(DEMO){
+if(SOON){
+  $("view").innerHTML = "<h1>الفرق</h1><p>صفحة الفرق ستتوفر قريباً.</p>"; onhashchange = null;
+} else if(DEMO){
   const P = ["حارس","دفاع","دفاع","وسط","وسط","هجوم","هجوم"];
   const mk = n => Array.from({length:n}, (_,i) => ({name:"لاعب " + "١٢٣٤٥٦٧"[i], pos:P[i]}));
   teams = [{id:"t1",name:"نسور أورم",players:mk(6)},{id:"t2",name:"أشبال أورم",players:mk(3)},{id:"t3",name:"أشبال حلب",players:mk(7)}];
