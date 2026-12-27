@@ -73,14 +73,13 @@ const leftText = n => n < 1 ? "الفريق مكتمل" : n === 1 ? "بقي لا
 const dots = t => `<div class="dots" aria-hidden="true">${Array.from({length:SIZE},(_,i)=>`<i class="${i<t.players.length?"on":""}"></i>`).join("")}</div>`;
 const pick = (name, title, opts) => `<fieldset><legend>${title}</legend><div class="pick">${opts.map(o=>`<label><input type="radio" name="${name}" value="${o}" required><span>${o}</span></label>`).join("")}</div></fieldset>`;
 const who = p => typeof p === "string" ? {name:p} : p;
-const row = (x, i) => { const p = who(x); return `<li><em>${i+1}</em><span class="nm">${esc(p.name)}${p.pos||p.level ? `<small>${[p.pos, p.level && "المستوى: " + p.level].filter(Boolean).map(esc).join(" · ")}</small>` : ""}</span></li>`; };
+const row = (x, i) => { const p = who(x); return `<li><em>${i+1}</em><span class="nm">${esc(p.name)}${p.pos ? `<small>${esc(p.pos)}</small>` : ""}</span></li>`; };
 const fields = `<label>اسمك<input name="name" required minlength="2" maxlength="30" autocomplete="name"></label>
 <label>رقم هاتفك<input name="phone" type="tel" inputmode="tel" dir="ltr" required maxlength="20" autocomplete="tel"></label>
 <label>عمرك<input name="age" type="number" inputmode="numeric" min="6" max="80" required></label>
 ${pick("pos","مركزك المفضل",["حارس","دفاع","وسط","هجوم"])}
-${pick("level","مستواك",["متوسط","جيد","ممتاز"])}
 <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-<p class="hint">يظهر في الفريق اسمك ومركزك ومستواك. أما رقمك وعمرك فلا تراهما إلا إدارة الملعب.</p>`;
+<p class="hint">يظهر في الفريق اسمك ومركزك. أما رقمك وعمرك فلا تراهما إلا إدارة الملعب.</p>`;
 function draw(){
   const h = location.hash.slice(1), v = $("view"), t = teams.find(x => x.id === h);
   $("back").href = h ? "#" : "./";
@@ -99,7 +98,7 @@ function draw(){
 }
 async function call(body){
   if(DEMO){
-    if(body.act === "join") teams.find(t => t.id === body.id).players.push({name:body.name, pos:body.pos, level:body.level});
+    if(body.act === "join") teams.find(t => t.id === body.id).players.push({name:body.name, pos:body.pos});
     return {ok:true, teams};
   }
   const r = await fetch(API, body ? {method:"POST", body:JSON.stringify(body)} : {});
@@ -127,8 +126,8 @@ $("view").onsubmit = async e => {
 };
 onhashchange = () => { $("msg").textContent = ""; draw(); scrollTo(0,0); };
 if(DEMO){
-  const P = ["حارس","دفاع","دفاع","وسط","وسط","هجوم","هجوم"], L = ["جيد","ممتاز","متوسط"];
-  const mk = n => Array.from({length:n}, (_,i) => ({name:"لاعب " + "١٢٣٤٥٦٧"[i], pos:P[i], level:L[i%3]}));
+  const P = ["حارس","دفاع","دفاع","وسط","وسط","هجوم","هجوم"];
+  const mk = n => Array.from({length:n}, (_,i) => ({name:"لاعب " + "١٢٣٤٥٦٧"[i], pos:P[i]}));
   teams = [{id:"t1",name:"نسور أورم",players:mk(6)},{id:"t2",name:"أشبال أورم",players:mk(3)},{id:"t3",name:"أشبال حلب",players:mk(7)}];
   draw();
 } else {
