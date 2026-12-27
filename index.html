@@ -233,7 +233,8 @@ fetch("schedule.json", {cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r
     {name:"شباب تديل", players:[]},
     {name:"نادي الجبل", players:[]},
     {name:"نجوم كفرناها", players:[]},
-    {name:"النخبة", players:[]}
+    {name:"النخبة", players:[]},
+    {name:"أسود كفرناها", players:[]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const btn = document.getElementById("cupbtn"), box = document.getElementById("cupteams");
