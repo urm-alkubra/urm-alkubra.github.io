@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="شوف الفرق بملعب أورم الكبرى وانضم لفريق.">
+<meta name="description" content="شاهد الفرق في ملعب أورم الكبرى وانضم إلى فريق.">
 <meta name="theme-color" content="#0b0d0a">
 <link rel="icon" href="img/logo.webp">
 <title>الفرق | ملعب أورم الكبرى</title>
@@ -60,26 +60,26 @@ let teams = [], busy = false;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const left = t => SIZE - t.players.length;
-const leftText = n => n < 1 ? "الفريق مكتمل" : n === 1 ? "باقي لاعب واحد" : n === 2 ? "باقي لاعبَين" : `باقي ${n} لاعبين`;
+const leftText = n => n < 1 ? "الفريق مكتمل" : n === 1 ? "بقي لاعب واحد" : n === 2 ? "بقي لاعبان" : `بقي ${n} لاعبين`;
 const dots = t => `<div class="dots" aria-hidden="true">${Array.from({length:SIZE},(_,i)=>`<i class="${i<t.players.length?"on":""}"></i>`).join("")}</div>`;
 const fields = `<label>اسمك<input name="name" required minlength="2" maxlength="30" autocomplete="name"></label>
-<label>رقم موبايلك<input name="phone" type="tel" inputmode="tel" dir="ltr" required maxlength="20" autocomplete="tel"></label>
+<label>رقم هاتفك<input name="phone" type="tel" inputmode="tel" dir="ltr" required maxlength="20" autocomplete="tel"></label>
 <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-<p class="hint">اسمك بيظهر بالفريق. رقمك بتشوفه إدارة الملعب بس.</p>`;
+<p class="hint">يظهر اسمك في الفريق. أما رقمك فلا تراه إلا إدارة الملعب.</p>`;
 function draw(){
   const h = location.hash.slice(1), v = $("view"), t = teams.find(x => x.id === h);
   $("back").href = h ? "#" : "./";
   if(h === "new"){
-    v.innerHTML = `<h1>فريق جديد</h1><form class="card" data-act="create"><label>اسم الفريق<input name="team" required minlength="2" maxlength="30"></label>${fields}<button class="big">اعمل الفريق</button></form>`;
+    v.innerHTML = `<h1>فريق جديد</h1><form class="card" data-act="create"><label>اسم الفريق<input name="team" required minlength="2" maxlength="30"></label>${fields}<button class="big">أنشئ الفريق</button></form>`;
   } else if(t){
     const n = left(t);
     v.innerHTML = `<h1>${esc(t.name)}</h1><div class="card"><div class="count">${t.players.length} من ${SIZE} — ${leftText(n)}</div>${dots(t)}
-<ol>${Array.from({length:SIZE},(_,i)=> t.players[i] ? `<li><em>${i+1}</em>${esc(t.players[i])}</li>` : `<li class="free"><em>${i+1}</em>مكان فاضي</li>`).join("")}</ol></div>` +
-    (n > 0 ? `<h2>انضم للفريق</h2><form class="card" data-act="join" data-id="${esc(t.id)}">${fields}<button class="big">انضم للفريق</button></form>` : "");
+<ol>${Array.from({length:SIZE},(_,i)=> t.players[i] ? `<li><em>${i+1}</em>${esc(t.players[i])}</li>` : `<li class="free"><em>${i+1}</em>مكان شاغر</li>`).join("")}</ol></div>` +
+    (n > 0 ? `<h2>انضم إلى الفريق</h2><form class="card" data-act="join" data-id="${esc(t.id)}">${fields}<button class="big">انضم إلى الفريق</button></form>` : "");
   } else {
-    v.innerHTML = `<h1>الفرق</h1><p>اكبس عالفريق لتشوف لاعبيه وتنضم إله.</p>` +
-    (teams.map(t => `<button class="team ${left(t)<1?"full":""}" data-id="${esc(t.id)}"><b>${esc(t.name)}</b>${dots(t)}<span>${t.players.length} من ${SIZE} — ${leftText(left(t))}<i class="go">${left(t)<1?"شوف الفريق":"ادخل وانضم"}</i></span></button>`).join("") || `<p>لسا ما في فرق. كون أول واحد!</p>`) +
-    `<button class="big" data-id="new">+ اعمل فريق جديد</button>`;
+    v.innerHTML = `<h1>الفرق</h1><p>اضغط على الفريق لترى لاعبيه وتنضم إليه.</p>` +
+    (teams.map(t => `<button class="team ${left(t)<1?"full":""}" data-id="${esc(t.id)}"><b>${esc(t.name)}</b>${dots(t)}<span>${t.players.length} من ${SIZE} — ${leftText(left(t))}<i class="go">${left(t)<1?"شاهد الفريق":"ادخل وانضم"}</i></span></button>`).join("") || `<p>لا توجد فرق بعد. كن أول من ينشئ فريقاً!</p>`) +
+    `<button class="big" data-id="new">+ أنشئ فريقاً جديداً</button>`;
   }
 }
 async function call(body){
@@ -100,12 +100,12 @@ $("view").onsubmit = async e => {
   try{
     const r = await call({act, id:f.dataset.id, ...d});
     if(r.teams) teams = r.teams;
-    if(r.ok){ m = act === "join" ? "تم! صرت بالفريق ⚽" : "وصل طلبك! الفريق بيظهر بعد موافقة الملعب.";
+    if(r.ok){ m = act === "join" ? "تم! أصبحت في الفريق ⚽" : "وصل طلبك! سيظهر الفريق بعد موافقة إدارة الملعب.";
       if(act === "create") history.replaceState(null, "", "#"); draw(); }
-    else m = r.error || "ما زبطت، جرّب مرة تانية.";
-  }catch(_){ m = "ما قدرنا نحفظ. تأكد من النت وجرّب مرة تانية."; }
+    else m = r.error || "لم ينجح الأمر، حاول مرة أخرى.";
+  }catch(_){ m = "تعذّر الحفظ. تأكد من الإنترنت وحاول مرة أخرى."; }
   busy = false;
-  if(btn.isConnected){ btn.disabled = false; btn.textContent = act === "join" ? "انضم للفريق" : "اعمل الفريق"; }
+  if(btn.isConnected){ btn.disabled = false; btn.textContent = act === "join" ? "انضم إلى الفريق" : "أنشئ الفريق"; }
   $("msg").textContent = m; $("msg").scrollIntoView({block:"center"});
 };
 onhashchange = () => { $("msg").textContent = ""; draw(); scrollTo(0,0); };
@@ -113,8 +113,8 @@ if(DEMO){
   teams = [{id:"t1",name:"نسور أورم",players:["لاعب ١","لاعب ٢","لاعب ٣","لاعب ٤","لاعب ٥"]},{id:"t2",name:"أشبال أورم",players:["لاعب ١","لاعب ٢","لاعب ٣"]},{id:"t3",name:"أشبال حلب",players:["لاعب ١","لاعب ٢","لاعب ٣","لاعب ٤","لاعب ٥","لاعب ٦"]}];
   draw();
 } else {
-  $("view").innerHTML = "<h1>الفرق</h1><p>عم نحمّل الفرق...</p>";
-  call().then(r => { teams = r.teams; draw(); }).catch(() => { $("view").innerHTML = "<h1>الفرق</h1><p>ما قدرنا نحمّل الفرق هلق. جرّب بعد شوي.</p>"; });
+  $("view").innerHTML = "<h1>الفرق</h1><p>جارٍ تحميل الفرق...</p>";
+  call().then(r => { teams = r.teams; draw(); }).catch(() => { $("view").innerHTML = "<h1>الفرق</h1><p>تعذّر تحميل الفرق الآن. حاول بعد قليل.</p>"; });
 }
 </script>
 </body>
