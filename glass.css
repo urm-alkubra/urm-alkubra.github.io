@@ -13,7 +13,7 @@ body{--b0:url(img/n30.webp);--b1:url(img/n31.webp);--k0:url(img/n50.webp);--k1:u
 .cta .btn{--k0:url(img/n80.webp);--k1:url(img/n81.webp);--c1:#03200c}
 /* كرة في طرف الأزرار الرئيسية */
 .btn,button.big{min-height:63px;height:63px;padding:4px 80px 9px 34px;white-space:nowrap}
-.cta .btn{width:260px}
+.cta .btn{width:260px;vertical-align:top}
 .btn::before,.btn::after,button.big::before,button.big::after{border-width:34px 77px 34px 34px;border-image-slice:143 326 143 143 fill}
 .btn::before,button.big::before{border-image-source:var(--k0)}
 .btn::after,button.big::after{border-image-source:var(--k1)}
