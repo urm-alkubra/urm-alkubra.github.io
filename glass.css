@@ -18,3 +18,9 @@ body{--b0:url(img/n30.webp);--b1:url(img/n31.webp);--k0:url(img/n50.webp);--k1:u
 .btn::before,button.big::before{border-image-source:var(--k0)}
 .btn::after,button.big::after{border-image-source:var(--k1)}
 @media(prefers-reduced-motion:reduce){.btn::after,.so::after,.back::after,.team::after,.big::after{transition:none!important}}
+/* إشارة المتاح والمحجوز في زاوية الزر */
+.row button b::before{content:"";position:absolute;left:-9px;top:-11px;width:38px;height:38px;background:url(img/ok.webp) center/contain no-repeat;pointer-events:none}
+.row button:disabled b::before{background-image:url(img/no.webp)}
+.row button:disabled{color:#dfe6dd}
+.row button:disabled::before{opacity:.8}
+.row button:disabled i{color:#ff9d92}
