@@ -29,3 +29,5 @@ body{--b0:url(img/n30.webp);--b1:url(img/n31.webp);--k0:url(img/n50.webp);--k1:u
 .logo{flex:none;display:grid;place-items:center;width:32px;height:32px;margin-inline-end:10px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0009}
 .so .logo svg{width:20px;height:20px;margin:0;stroke:none;fill:#1fae54}
 .so .logo.insta svg{fill:#d62f6b}.so .logo.face svg{fill:#1467d8}
+.cta .btn.sy{padding:4px 84px 9px 20px}
+.btn svg.shirt{width:34px;height:34px;margin-inline-end:9px;stroke:none;filter:drop-shadow(0 2px 2px #0008)}
