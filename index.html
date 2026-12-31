@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#0b0d0a">
 <link rel="icon" href="img/logo.webp">
 <title>ملعب أورم الكبرى | احجز موعدك</title>
-<link rel="icon" href="https://urm-alkubra.github.io/img/logo.webp">
+<link rel="icon" href="img/logo.webp">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=El+Messiri:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b0d0a;--card:#171b14;--ink:#f8f4e6;--soft:#bfc2b3;--line:#363b2f;--gold:#f2d35b;--green:#176b2c}
@@ -29,10 +29,6 @@ body{background:var(--bg);color:var(--ink);font:400 16px/1.7 Alexandria,Tahoma,s
 h1,h2,h3{font-family:"El Messiri",Tahoma,serif;font-weight:700;line-height:1.3}
 p{color:var(--soft)}
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:8px 44px;border-radius:18px;background:linear-gradient(#fff3b0,#f4d251 45%,#d9a520);color:#2a1d02;font-size:19px;font-weight:600;text-decoration:none;box-shadow:inset 0 2px 0 #fffbe0,inset 0 -2px 0 #b57f12,0 7px 0 #7d560a,0 18px 34px #000a;transition:transform .12s,box-shadow .12s}
-.btn.dir{background:linear-gradient(#eafff0,#b9f4c9 45%,#7ed492);box-shadow:inset 0 2px 0 #fffbe0,inset 0 -2px 0 #4d9e63,0 7px 0 #2c6b3e,0 18px 34px #000a}
-.btn:active{transform:translateY(6px);box-shadow:inset 0 2px 0 #fffbe0,inset 0 -2px 0 #b57f12,0 1px 0 #7d560a,0 6px 12px #000a}
-.btn::after{content:"";position:absolute;inset:-20% auto -20% 0;width:46px;background:linear-gradient(90deg,#fff0,#fffc,#fff0);transform:translateX(-90px) skewX(-20deg);animation:sheen 4s infinite}
-@keyframes sheen{60%{transform:translateX(-90px) skewX(-20deg)}100%{transform:translateX(420px) skewX(-20deg)}}
 .hero{position:relative;height:min(860px,100vh);height:min(860px,100svh);min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:20px 16px 44px}
 .hero picture{position:absolute;inset:0}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
@@ -55,9 +51,6 @@ h2{font-size:clamp(34px,5vw,46px)}
 #days b{display:block;font-size:25px;line-height:1.4;font-weight:600}
 #days small{display:block;font-size:13px;color:var(--green);font-weight:600}
 #days .full small{color:#a03020}
-#days button:active,.row button:not(:disabled):active{transform:translateY(5px);box-shadow:inset 0 2px 0 #fff,0 1px 0 #9c8c5c}
-#days [aria-pressed=true],.row [aria-pressed=true]{background:linear-gradient(#fff3b0,#f4d251 45%,#d9a520);color:#241a02;transform:translateY(3px);box-shadow:inset 0 2px 0 #fffbe0,0 3px 0 #7d560a,0 0 0 3px #fff6c9,0 0 26px #f4d25199}
-#days [aria-pressed=true] small{color:#241a02}
 .grid{display:block;margin-top:10px}
 #slots h3{font-size:21px;margin:14px 0 8px;color:#fff}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;margin-bottom:22px}
@@ -65,10 +58,6 @@ h2{font-size:clamp(34px,5vw,46px)}
 .row button{min-height:104px;padding:10px 6px;border:0;border-radius:18px;font:inherit;font-size:14px;line-height:1.5;cursor:pointer;background:linear-gradient(#fff,#f3ecd4 60%,#e2d6b0);color:#1b2114;box-shadow:inset 0 2px 0 #fff,0 6px 0 #9c8c5c,0 12px 18px #0007;transition:transform .1s,box-shadow .1s}
 .row b{display:block;font-size:clamp(20px,5.2vw,25px);font-weight:600;line-height:1.4}
 .row i{display:block;width:fit-content;margin:5px auto 0;padding:1px 16px;border-radius:99px;background:var(--green);color:#fff;font-style:normal;font-weight:600}
-.row [aria-pressed=true] i{background:#241a02;color:#ffe680}
-.row button.wa{background:linear-gradient(#3ecf63,#1c8f3c 55%,#147331);color:#fff;box-shadow:inset 0 2px 0 #a4f3b5,0 6px 0 #0b4a1e,0 12px 20px #0006}
-.row button.wa b{color:#fff}
-.row button.wa i{background:#fff;color:#147331}
 .row button:disabled{background:#06240fb8;color:#a9c3a8;box-shadow:none;cursor:default}
 .row button:disabled b{font-weight:400;text-decoration:line-through}
 .tk{border-radius:22px;background:linear-gradient(#fffdf4,#f1e9cf);color:#14170f;overflow:hidden}
@@ -79,9 +68,8 @@ h2{font-size:clamp(34px,5vw,46px)}
 .tk p{color:#4b5042!important;font-size:15px}
 .tk h3{font-size:27px;margin:2px 0 18px;white-space:pre-line}
 .tk .btn{width:100%;padding-inline:12px;background:linear-gradient(#3ecf63,#1c8f3c 55%,#147331);color:#fff;text-shadow:0 1px 2px #0008;box-shadow:inset 0 2px 0 #a4f3b5,0 6px 0 #0b4a1e,0 12px 20px #0004;margin-bottom:20px}
-.tk .btn:active{box-shadow:inset 0 2px 0 #a4f3b5,0 1px 0 #0b4a1e}
 .tk .btn.off{opacity:.45;pointer-events:none}
-.cup{padding-block:64px;background:linear-gradient(#0b0d0a,#0b0d0acc 30%,#0b0d0acc),url(https://urm-alkubra.github.io/img/night.webp) 50% 45%/cover;text-align:center}
+.cup{padding-block:64px;background:linear-gradient(#0b0d0a,#0b0d0acc 30%,#0b0d0acc),url(img/night.webp) 50% 45%/cover;text-align:center}
 .cup .big{font-size:56px}
 .cup h2{color:var(--gold)}
 .cup p{color:#eef0e4;max-width:640px;margin:10px auto 0;line-height:1.9}
@@ -114,26 +102,44 @@ footer .in{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 footer h3{font-size:22px;flex:1 1 100%}
 footer p{flex-basis:100%;font-size:14px}
 .so{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:8px 22px;border-radius:16px;color:#fff;font-weight:600;text-decoration:none}
-.so.wa{background:#1c8f3c}.so.ig{background:#b03a7c}.so.fb{background:#2b5cb8}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .tk :focus-visible{outline-color:#14170f}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.row.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.btn{gap:0;text-align:center}
+.cta .btn{margin:0 5px 18px;padding-inline:34px}
+#days{gap:14px;margin-inline:-14px;padding:20px 14px 30px}
+#days button{width:116px;padding:15px 6px 15px}
+#days small{color:var(--s)}#days .full small{color:var(--f)}#days [aria-pressed=true] small,#days .lit small{color:var(--c1)}
+.row{gap:16px 12px}
+.row button{padding:12px 9px 14px}
+.row i{padding:0;background:none;color:var(--s);font-size:13px}
+.row [aria-pressed=true] i,.row .lit i{color:var(--c1);font-weight:800}
+.row [aria-pressed=true] i{width:auto;margin:6px 2px 0;padding:3px 4px;border-radius:99px;background:#fff;color:#0c5c28;text-shadow:none;font-size:clamp(11.5px,3.2vw,13px);white-space:nowrap}
+.row button:disabled{background:none;color:#b4c2b3;cursor:default}
+.row button:disabled::before{filter:grayscale(1) brightness(.5);opacity:.6}
+.row button:disabled i{color:#b4c2b3}
+#cupteams details{background:#0b0d0acc;color:#fff;box-shadow:none}
+.so{padding:10px 26px;min-height:58px}
+.cup .btn{margin-top:26px}
+.btn{padding-block:7px 12px}
+@media(max-width:760px){.row,.row.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<link rel="stylesheet" href="glass.css">
 </head>
 <body>
 <header class="hero">
-  <picture><source media="(max-aspect-ratio:1/1)" srcset="https://urm-alkubra.github.io/img/night-phone.webp"><img class="bg" src="https://urm-alkubra.github.io/img/sunset.webp" alt="ملعب أورم الكبرى والأضواء مضاءة"></picture>
-  <h1><img src="https://urm-alkubra.github.io/img/logo.webp" alt="ملعب أورم الكبرى"></h1>
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="img/night-phone.webp"><img class="bg" src="img/sunset.webp" alt="ملعب أورم الكبرى والأضواء مضاءة"></picture>
+  <h1><img src="img/logo.webp" alt="ملعب أورم الكبرى"></h1>
   <div class="claim"><span>أكبر ملعب سداسي في ريف حلب الغربي</span></div>
-  <div class="cta"><p>اجمع فريقك واحجز وقتك</p><a class="btn" href="#book">احجز موعدك</a> <a class="btn" href="teams.html">👥 الفرق</a> <a class="btn dir" href="https://maps.app.goo.gl/vDiZ5w7BBUaqfyiZ8?g_st=ic" target="_blank" rel="noopener">📍 أين الملعب؟</a></div>
+  <div class="cta"><p>اجمع فريقك واحجز وقتك</p><a class="btn" href="#book">احجز موعدك</a> <a class="btn" href="teams.html">الفرق</a> <a class="btn" href="https://maps.app.goo.gl/vDiZ5w7BBUaqfyiZ8?g_st=ic" target="_blank" rel="noopener">أين الملعب؟</a></div>
 </header>
 
 <main id="book" class="band">
   <svg class="lines" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="5" aria-hidden="true"><path d="M-900 500h2800"/><circle cx="500" cy="500" r="230"/></svg>
   <div class="in">
     <h2>اختر موعدك</h2>
-    <p>اضغط على اليوم، ثم اضغط على الوقت الذي تريده. مدة مدة الحجز ساعة ونصفف، بتوقيت سوريا.</p>
+    <p>اضغط على اليوم، ثم اضغط على الوقت الذي تريده. مدة الحجز ساعة ونصف، بتوقيت سوريا.</p>
     <div id="days" role="group" aria-label="اختر اليوم"></div>
     <div class="grid">
       <div id="slots" role="group" aria-label="اختر الوقت"></div>
@@ -148,7 +154,7 @@ footer p{flex-basis:100%;font-size:14px}
     <p>أقوى بطولة سداسية في المنطقة تعود من جديد! جهّز فريقك ونافس على الكأس في ملعب أورم الكبرى.<br>البطولة تبدأ يوم الاثنين 11 يناير 2027</p>
     <div><span class="badge">التسجيل مفتوح الآن — الأماكن محدودة</span></div>
     <a class="btn" target="_blank" rel="noopener" href="https://wa.me/963966555327?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D8%B1%D9%8A%D9%82%D9%8A%20%D9%81%D9%8A%20%D8%A8%D8%B7%D9%88%D9%84%D8%A9%20%D8%A7%D9%84%D8%B4%D9%87%D8%A8%D8%A7%D8%A1.%20%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%81%D8%B1%D9%8A%D9%82%3A%20">سجّل فريقك عبر الواتساب</a>
-    <div><button class="btn dir" id="cupbtn" type="button" aria-expanded="false" aria-controls="cupteams" hidden>🏆 الفرق المشاركة</button></div>
+    <div><button class="btn blue" id="cupbtn" type="button" aria-expanded="false" aria-controls="cupteams" hidden>الفرق المشاركة</button></div>
     <div id="cupteams" hidden></div>
   </div>
 </section>
@@ -162,9 +168,9 @@ footer p{flex-basis:100%;font-size:14px}
       <li><h3>٣ — العب</h3><p>نؤكد لك الحجز برسالة، ثم تأتي في موعدك. أهلاً وسهلاً بك!</p></li>
     </ol>
     <div class="photos">
-      <img src="https://urm-alkubra.github.io/img/sunset.webp" alt="ملعب أورم الكبرى وقت الغروب">
-      <img src="https://urm-alkubra.github.io/img/night.webp" alt="الملعب ليلاً">
-      <img src="https://urm-alkubra.github.io/img/yard.webp" alt="أرضية الملعب">
+      <img src="img/sunset.webp" alt="ملعب أورم الكبرى وقت الغروب">
+      <img src="img/night.webp" alt="الملعب ليلاً">
+      <img src="img/yard.webp" alt="أرضية الملعب">
     </div>
     <div class="map"><iframe title="خريطة ملعب أورم الكبرى" loading="lazy" src="https://maps.google.com/maps?q=36.1412195,36.9308656&z=15&output=embed"></iframe></div>
   </div>
@@ -176,7 +182,7 @@ footer p{flex-basis:100%;font-size:14px}
     <a class="so wa" href="https://wa.me/963966555327" target="_blank" rel="noopener">واتساب 0966555327</a>
     <a class="so ig" href="https://www.instagram.com/urm.alkobra" target="_blank" rel="noopener">إنستغرام</a>
     <a class="so fb" href="https://www.facebook.com/profile.php?id=61579536714973" target="_blank" rel="noopener">فيسبوك</a>
-    <a class="so fb" style="background:#8a6d1f" href="https://maps.app.goo.gl/vDiZ5w7BBUaqfyiZ8?g_st=ic" target="_blank" rel="noopener">📍 الاتجاهات</a>
+    <a class="so fb" href="https://maps.app.goo.gl/vDiZ5w7BBUaqfyiZ8?g_st=ic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s7-6.300 7-11.700a7 7 0 0 0-14 0c0 5.400 7 11.700 7 11.700z"/><circle cx="12" cy="9.700" r="2.500"/></svg>الاتجاهات</a>
     <p>مفتوح ٢٤ ساعة — مدة الحجز ساعة ونصف — أكبر ملعب سداسي في ريف حلب الغربي ⚽</p>
   </div>
 </footer>
@@ -252,5 +258,6 @@ if(location.hostname==="urm-alkubra.github.io"){
   if(!seen)fetch("https://abacus.jasoncameron.dev/hit/urm-alkubra.github.io/visits",{keepalive:true}).catch(()=>{});
 }
 </script>
+<script src="glass.js"></script>
 </body>
 </html>

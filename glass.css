@@ -1,0 +1,20 @@
+/* لونان: أسود بإطار ذهبي، وأزرق بإطار فضي */
+body{--b0:url(img/n30.webp);--b1:url(img/n31.webp);--k0:url(img/n50.webp);--k1:url(img/n51.webp);--c0:#fff;--s:#ffe3a6;--f:#ffb9a8;--c1:#2a1500;--t:0 2px 2px #0009}
+.row button,.blue,.so:nth-of-type(even),.back,.team:nth-of-type(even),.pick span{--b0:url(img/n40.webp);--b1:url(img/n41.webp);--k0:url(img/n70.webp);--k1:url(img/n71.webp);--s:#d3e5ff;--c1:#00123c}
+.btn,#days button,.row button,.so,#cupteams summary,.back,.team,button.big,.pick span{position:relative;isolation:isolate;overflow:visible;border:0;background:none;box-shadow:none;color:var(--c0);text-shadow:var(--t);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .4s}
+.btn::before,.btn::after,#days button::before,#days button::after,.row button::before,.row button::after,.so::before,.so::after,#cupteams summary::before,#cupteams summary::after,.back::before,.back::after,.team::before,.team::after,button.big::before,button.big::after,.pick span::before,.pick span::after{content:"";position:absolute;inset:-11px;z-index:-1;pointer-events:none;border:34px solid transparent;border-image:var(--b0) 143 fill stretch}
+.btn::after,.so::after,#cupteams summary::after,.back::after,button.big::after,.pick span::after{border-image-source:var(--b1);opacity:0;transition:opacity .6s ease-out}
+#days button::before,.row button::before,.team::before{border-image-source:var(--b0)}
+#days button::after,.row button::after,.team::after{border-image-source:var(--b1);opacity:0;transition:opacity .6s ease-out}
+.lit,#days [aria-pressed=true],.row [aria-pressed=true],.pick :checked+span{color:var(--c1)!important;text-shadow:0 1px 0 #ffffff59!important;transition-duration:.08s!important}
+.lit::after,#days [aria-pressed=true]::after,.row [aria-pressed=true]::after,.pick :checked+span::after{opacity:1!important;transition-duration:.08s!important}
+.btn svg,.so svg{flex:none;width:23px;height:23px;margin-inline-end:9px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* أول ثلاثة أزرار: أخضر */
+.cta .btn{--k0:url(img/n80.webp);--k1:url(img/n81.webp);--c1:#03200c}
+/* كرة في طرف الأزرار الرئيسية */
+.btn,button.big{min-height:63px;height:63px;padding:4px 80px 9px 34px;white-space:nowrap}
+.cta .btn{width:260px}
+.btn::before,.btn::after,button.big::before,button.big::after{border-width:34px 77px 34px 34px;border-image-slice:143 326 143 143 fill}
+.btn::before,button.big::before{border-image-source:var(--k0)}
+.btn::after,button.big::after{border-image-source:var(--k1)}
+@media(prefers-reduced-motion:reduce){.btn::after,.so::after,.back::after,.team::after,.big::after{transition:none!important}}
